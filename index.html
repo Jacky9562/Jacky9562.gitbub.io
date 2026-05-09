@@ -1,1 +1,520 @@
-<H1>WELCOME</H1>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altium Designer PCB设计完整教程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .card h3 {
+            color: #34495e;
+            margin: 15px 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 15px;
+        }
+        
+        .image-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border: 2px dashed #ccc;
+        }
+        
+        .image-placeholder i {
+            font-size: 2em;
+            color: #999;
+        }
+        
+        .image-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin: 10px 0;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.8;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #3498db;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #856404;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #0c5460;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .image-container {
+                flex-direction: column;
+            }
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Altium Designer PCB设计完整教程</h1>
+            <p>专业电子设计自动化(EDA)软件学习指南</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 第一部分：基础入门</h2>
+            <h3>软件界面介绍</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🖥️</i>
+                    </div>
+                    <div class="image-label">主界面</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📁</i>
+                    </div>
+                    <div class="image-label">项目管理</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>⚙️</i>
+                    </div>
+                    <div class="image-label">工具栏</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li><strong>菜单栏</strong>：File、Edit、View、Project等标准菜单</li>
+                <li><strong>工具栏</strong>：常用命令快捷按钮</li>
+                <li><strong>面板区</strong>：Projects、Components、Properties等侧边面板</li>
+                <li><strong>工作区</strong>：主要的设计绘图区域</li>
+                <li><strong>状态栏</strong>：坐标显示、单位切换等信息</li>
+            </ul>
+            
+            <h3>新建项目</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🆕</i>
+                    </div>
+                    <div class="image-label">新建项目</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>File → New → Project → PCB Project</li>
+                <li>创建项目文件(.PrjPcb)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔌 第二部分：原理图设计</h2>
+            <h3>创建原理图文件</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📄</i>
+                    </div>
+                    <div class="image-label">原理图</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🔍</i>
+                    </div>
+                    <div class="image-label">元件搜索</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>右键项目 → Add New to Project → Schematic</li>
+                <li>创建原理图文件(.SchDoc)</li>
+            </ul>
+            
+            <h3>元件放置</h3>
+            <ul class="step-list">
+                <li>打开元件库面板(Library Panel)</li>
+                <li>搜索所需元件</li>
+                <li>放置到原理图工作区</li>
+                <li>设置元件属性(位号、封装等)</li>
+            </ul>
+            
+            <h3>原理图连线</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🔗</i>
+                    </div>
+                    <div class="image-label">连线工具</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>⚡</i>
+                    </div>
+                    <div class="image-label">网络标号</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>使用Wire工具连接引脚</li>
+                <li>添加网络标号(Net Label)</li>
+                <li>放置电源符号(VCC/GND)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🎯 第三部分：PCB布局布线</h2>
+            <h3>导入到PCB</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🔄</i>
+                    </div>
+                    <div class="image-label">数据同步</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>设计 → Update PCB Document</li>
+                <li>验证设计规则</li>
+                <li>传输网络表和元件</li>
+            </ul>
+            
+            <h3>PCB板框设置</h3>
+            <ul class="step-list">
+                <li>Design → Board Shape → Define Board Shape</li>
+                <li>设置电路板尺寸和形状</li>
+            </ul>
+            
+            <h3>元件布局</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🔧</i>
+                    </div>
+                    <div class="image-label">元件布局</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📐</i>
+                    </div>
+                    <div class="image-label">尺寸规划</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>手动拖拽元件到合适位置</li>
+                <li>考虑信号流向和散热需求</li>
+                <li>设置元件旋转角度</li>
+            </ul>
+            
+            <div class="warning">
+                ⚠️ <strong>注意</strong>：在进行高速电路设计时，需要特别注意元件的布局，避免长距离的平行走线造成串扰。
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📏 第四部分：设计规则设置</h2>
+            <h3>布线规则设置</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>⚙️</i>
+                    </div>
+                    <div class="image-label">规则设置</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📏</i>
+                    </div>
+                    <div class="image-label">线宽设置</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>Design → Rules</li>
+                <li>设置线宽、间距、过孔等规则</li>
+                <li>定义不同网络的特殊规则</li>
+            </ul>
+            
+            <h3>自动布线</h3>
+            <ul class="step-list">
+                <li>Route → Auto Route → All</li>
+                <li>或使用Interactive Router手动布线</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>✅ 第五部分：设计验证</h2>
+            <h3>DRC检查</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>🔍</i>
+                    </div>
+                    <div class="image-label">DRC检查</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>❌</i>
+                    </div>
+                    <div class="image-label">错误定位</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>Tools → Design Rule Check</li>
+                <li>检查电气规则违规</li>
+                <li>修复所有错误和警告</li>
+            </ul>
+            
+            <h3>网络表对比</h3>
+            <ul class="step-list">
+                <li>Project → Show Differences</li>
+                <li>验证原理图与PCB一致性</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🖨️ 第六部分：输出制造文件</h2>
+            <h3>Gerber文件输出</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📤</i>
+                    </div>
+                    <div class="image-label">Gerber输出</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📋</i>
+                    </div>
+                    <div class="image-label">钻孔文件</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>File → Fabrication Outputs → Gerber Files</li>
+                <li>选择层叠和钻孔设置</li>
+                <li>输出各层Gerber文件</li>
+            </ul>
+            
+            <h3>其他输出文件</h3>
+            <ul class="step-list">
+                <li>File → Fabrication Outputs → NC Drill Files（钻孔文件）</li>
+                <li>Reports → Bill of Materials（BOM表）</li>
+                <li>File → Assembly Drawings（装配图）</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🚀 高级技巧</h2>
+            <h3>差分对布线</h3>
+            <ul class="step-list">
+                <li>设置差分对规则</li>
+                <li>使用交互式差分布线</li>
+            </ul>
+            
+            <h3>高速信号处理</h3>
+            <ul class="step-list">
+                <li>阻抗控制计算</li>
+                <li>等长布线设置</li>
+                <li>信号完整性分析</li>
+            </ul>
+            
+            <h3>3D查看</h3>
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>👁️</i>
+                    </div>
+                    <div class="image-label">3D视图</div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder">
+                        <i>📦</i>
+                    </div>
+                    <div class="image-label">封装检查</div>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li>View → 3D Layout Mode</li>
+                <li>实时3D PCB模型查看</li>
+            </ul>
+            
+            <div class="tip">
+                💡 <strong>提示</strong>：在实际项目中，建议先进行充分的前期规划，包括电路功能分析、器件选型、布局规划等，这样可以大大提高设计效率和质量。
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Altium Designer PCB设计教程 | 专业电子设计自动化学习指南</p>
+            <p>注意：本教程基于Altium Designer 24版本，实际操作时请参考官方文档</p>
+        </div>
+    </div>
+
+    <script>
+        // 简单的进度条动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('progressBar');
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 500);
+            
+            // 为卡片添加滚动监听效果
+            const cards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
